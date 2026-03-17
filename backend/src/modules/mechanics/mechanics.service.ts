@@ -31,9 +31,6 @@ export class MechanicsService {
       cursor,
       where,
       orderBy,
-      include: {
-        games: true,
-      },
     });
   }
 
@@ -54,7 +51,9 @@ export class MechanicsService {
     });
   }
 
-  async deleteMechanic(where: Prisma.MechanicWhereUniqueInput): Promise<Mechanic> {
+  async deleteMechanic(
+    where: Prisma.MechanicWhereUniqueInput,
+  ): Promise<Mechanic> {
     return this.prisma.mechanic.delete({
       where,
     });

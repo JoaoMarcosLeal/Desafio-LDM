@@ -6,20 +6,23 @@ import {
   Body,
   Put,
   Delete,
+  ParseIntPipe,
 } from '@nestjs/common';
 import { GamesService } from './games.service';
 import { Game as GameModel } from '../../generated/prisma';
 
-@Controller()
+@Controller('games')
 export class GamesController {
   constructor(private readonly gamesService: GamesService) {}
 
-  @Get('game/:id')
-  async getGameById(@Param('id') id: number): Promise<GameModel | null> {
+  @Get(':id')
+  async getGameById(
+    @Param('id', ParseIntPipe) id: number,
+  ): Promise<GameModel | null> {
     return this.gamesService.game({ id });
   }
 
-  @Get('games')
+  @Get()
   async getAllGames(): Promise<GameModel[]> {
     return this.gamesService.games({});
   }
@@ -38,7 +41,7 @@ export class GamesController {
     });
   }
 
-  @Post('game')
+  @Post()
   async createGame(
     @Body()
     gameData: {
@@ -49,8 +52,8 @@ export class GamesController {
       maxPlayers: number;
       playingTime: number;
       imageUrl: string;
-      categoryIds?: number[];
-      mechanicIds?: number[];
+      categoryIds?: any[];
+      mechanicIds?: any[];
     },
   ): Promise<GameModel> {
     const { categoryIds, mechanicIds, ...data } = gameData;
@@ -65,7 +68,7 @@ export class GamesController {
     });
   }
 
-  @Put('game/:id')
+  @Put(':id')
   async updateGame(
     @Param('id') id: number,
     @Body()
@@ -80,8 +83,8 @@ export class GamesController {
     });
   }
 
-  @Delete('game/:id')
-  async deleteGame(@Param('id') id: number): Promise<GameModel> {
+  @Delete(':id')
+  async deleteGame(@Param('id', ParseIntPipe) id: number): Promise<GameModel> {
     return this.gamesService.deleteGame({ id });
   }
 }

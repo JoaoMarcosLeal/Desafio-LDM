@@ -31,9 +31,6 @@ export class CategoriesService {
       cursor,
       where,
       orderBy,
-      include: {
-        games: true,
-      },
     });
   }
 
@@ -54,7 +51,9 @@ export class CategoriesService {
     });
   }
 
-  async deleteCategory(where: Prisma.CategoryWhereUniqueInput): Promise<Category> {
+  async deleteCategory(
+    where: Prisma.CategoryWhereUniqueInput,
+  ): Promise<Category> {
     return this.prisma.category.delete({
       where,
     });

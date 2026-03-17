@@ -1,12 +1,24 @@
-import "./index.scss";
-
-import type { BoardGame } from "../../Types/BoardGame";
 import Container from "react-bootstrap/Container";
 import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 import GameCard from "../GameCard/GameCard";
+import { useEffect, useState } from "react";
+import type { BoardGame } from "../../Types/BoardGame";
+import { getAllGames } from "../../service/api.service";
 
-export default function MovieList({ games }: { games: Array<BoardGame> }) {
+export default function MovieList() {
+  const [games, setGames] = useState<Array<BoardGame>>([]);
+
+  useEffect(() => {
+    getAllGames()
+      .then((data) => {
+        setGames(data);
+      })
+      .catch((err) => {
+        console.error("ERRO no carregamento da lista de jogos!", err);
+      });
+  }, []);
+
   return (
     <Container fluid className="games">
       <Row className="g-4">
