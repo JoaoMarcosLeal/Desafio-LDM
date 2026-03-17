@@ -1,5 +1,5 @@
-import Container from "react-bootstrap/Container";
+import MainPage from "./components/MainPage/MainPage";
 
-const App = () => <Container className="p-3">Olá mundo!</Container>;
+const App = () => <MainPage></MainPage>;
 
 export default App;
