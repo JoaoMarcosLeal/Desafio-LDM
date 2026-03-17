@@ -129,9 +129,7 @@ exports.Prisma.GameScalarFieldEnum = {
   minPlayers: 'minPlayers',
   maxPlayers: 'maxPlayers',
   playingTime: 'playingTime',
-  imageUrl: 'imageUrl',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  imageUrl: 'imageUrl'
 };
 
 exports.Prisma.CategoryScalarFieldEnum = {

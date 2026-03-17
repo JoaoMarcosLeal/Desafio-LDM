@@ -1157,6 +1157,7 @@ export namespace Prisma {
   }
 
   export type GameAvgAggregateOutputType = {
+    id: number | null
     releaseYear: number | null
     minPlayers: number | null
     maxPlayers: number | null
@@ -1164,6 +1165,7 @@ export namespace Prisma {
   }
 
   export type GameSumAggregateOutputType = {
+    id: number | null
     releaseYear: number | null
     minPlayers: number | null
     maxPlayers: number | null
@@ -1171,7 +1173,7 @@ export namespace Prisma {
   }
 
   export type GameMinAggregateOutputType = {
-    id: string | null
+    id: number | null
     title: string | null
     description: string | null
     releaseYear: number | null
@@ -1179,12 +1181,10 @@ export namespace Prisma {
     maxPlayers: number | null
     playingTime: number | null
     imageUrl: string | null
-    createdAt: Date | null
-    updatedAt: Date | null
   }
 
   export type GameMaxAggregateOutputType = {
-    id: string | null
+    id: number | null
     title: string | null
     description: string | null
     releaseYear: number | null
@@ -1192,8 +1192,6 @@ export namespace Prisma {
     maxPlayers: number | null
     playingTime: number | null
     imageUrl: string | null
-    createdAt: Date | null
-    updatedAt: Date | null
   }
 
   export type GameCountAggregateOutputType = {
@@ -1205,13 +1203,12 @@ export namespace Prisma {
     maxPlayers: number
     playingTime: number
     imageUrl: number
-    createdAt: number
-    updatedAt: number
     _all: number
   }
 
 
   export type GameAvgAggregateInputType = {
+    id?: true
     releaseYear?: true
     minPlayers?: true
     maxPlayers?: true
@@ -1219,6 +1216,7 @@ export namespace Prisma {
   }
 
   export type GameSumAggregateInputType = {
+    id?: true
     releaseYear?: true
     minPlayers?: true
     maxPlayers?: true
@@ -1234,8 +1232,6 @@ export namespace Prisma {
     maxPlayers?: true
     playingTime?: true
     imageUrl?: true
-    createdAt?: true
-    updatedAt?: true
   }
 
   export type GameMaxAggregateInputType = {
@@ -1247,8 +1243,6 @@ export namespace Prisma {
     maxPlayers?: true
     playingTime?: true
     imageUrl?: true
-    createdAt?: true
-    updatedAt?: true
   }
 
   export type GameCountAggregateInputType = {
@@ -1260,8 +1254,6 @@ export namespace Prisma {
     maxPlayers?: true
     playingTime?: true
     imageUrl?: true
-    createdAt?: true
-    updatedAt?: true
     _all?: true
   }
 
@@ -1352,7 +1344,7 @@ export namespace Prisma {
   }
 
   export type GameGroupByOutputType = {
-    id: string
+    id: number
     title: string
     description: string | null
     releaseYear: number | null
@@ -1360,8 +1352,6 @@ export namespace Prisma {
     maxPlayers: number
     playingTime: number
     imageUrl: string | null
-    createdAt: Date
-    updatedAt: Date
     _count: GameCountAggregateOutputType | null
     _avg: GameAvgAggregateOutputType | null
     _sum: GameSumAggregateOutputType | null
@@ -1392,8 +1382,6 @@ export namespace Prisma {
     maxPlayers?: boolean
     playingTime?: boolean
     imageUrl?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
     categories?: boolean | Game$categoriesArgs<ExtArgs>
     mechanics?: boolean | Game$mechanicsArgs<ExtArgs>
     _count?: boolean | GameCountOutputTypeDefaultArgs<ExtArgs>
@@ -1408,8 +1396,6 @@ export namespace Prisma {
     maxPlayers?: boolean
     playingTime?: boolean
     imageUrl?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
   }, ExtArgs["result"]["game"]>
 
   export type GameSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -1421,8 +1407,6 @@ export namespace Prisma {
     maxPlayers?: boolean
     playingTime?: boolean
     imageUrl?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
   }, ExtArgs["result"]["game"]>
 
   export type GameSelectScalar = {
@@ -1434,11 +1418,9 @@ export namespace Prisma {
     maxPlayers?: boolean
     playingTime?: boolean
     imageUrl?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
   }
 
-  export type GameOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "description" | "releaseYear" | "minPlayers" | "maxPlayers" | "playingTime" | "imageUrl" | "createdAt" | "updatedAt", ExtArgs["result"]["game"]>
+  export type GameOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "description" | "releaseYear" | "minPlayers" | "maxPlayers" | "playingTime" | "imageUrl", ExtArgs["result"]["game"]>
   export type GameInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     categories?: boolean | Game$categoriesArgs<ExtArgs>
     mechanics?: boolean | Game$mechanicsArgs<ExtArgs>
@@ -1454,7 +1436,7 @@ export namespace Prisma {
       mechanics: Prisma.$MechanicPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
-      id: string
+      id: number
       title: string
       description: string | null
       releaseYear: number | null
@@ -1462,8 +1444,6 @@ export namespace Prisma {
       maxPlayers: number
       playingTime: number
       imageUrl: string | null
-      createdAt: Date
-      updatedAt: Date
     }, ExtArgs["result"]["game"]>
     composites: {}
   }
@@ -1889,7 +1869,7 @@ export namespace Prisma {
    * Fields of the Game model
    */
   interface GameFieldRefs {
-    readonly id: FieldRef<"Game", 'String'>
+    readonly id: FieldRef<"Game", 'Int'>
     readonly title: FieldRef<"Game", 'String'>
     readonly description: FieldRef<"Game", 'String'>
     readonly releaseYear: FieldRef<"Game", 'Int'>
@@ -1897,8 +1877,6 @@ export namespace Prisma {
     readonly maxPlayers: FieldRef<"Game", 'Int'>
     readonly playingTime: FieldRef<"Game", 'Int'>
     readonly imageUrl: FieldRef<"Game", 'String'>
-    readonly createdAt: FieldRef<"Game", 'DateTime'>
-    readonly updatedAt: FieldRef<"Game", 'DateTime'>
   }
     
 
@@ -2359,17 +2337,27 @@ export namespace Prisma {
 
   export type AggregateCategory = {
     _count: CategoryCountAggregateOutputType | null
+    _avg: CategoryAvgAggregateOutputType | null
+    _sum: CategorySumAggregateOutputType | null
     _min: CategoryMinAggregateOutputType | null
     _max: CategoryMaxAggregateOutputType | null
   }
 
+  export type CategoryAvgAggregateOutputType = {
+    id: number | null
+  }
+
+  export type CategorySumAggregateOutputType = {
+    id: number | null
+  }
+
   export type CategoryMinAggregateOutputType = {
-    id: string | null
+    id: number | null
     name: string | null
   }
 
   export type CategoryMaxAggregateOutputType = {
-    id: string | null
+    id: number | null
     name: string | null
   }
 
@@ -2379,6 +2367,14 @@ export namespace Prisma {
     _all: number
   }
 
+
+  export type CategoryAvgAggregateInputType = {
+    id?: true
+  }
+
+  export type CategorySumAggregateInputType = {
+    id?: true
+  }
 
   export type CategoryMinAggregateInputType = {
     id?: true
@@ -2434,6 +2430,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: CategoryAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: CategorySumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: CategoryMinAggregateInputType
@@ -2464,14 +2472,18 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: CategoryCountAggregateInputType | true
+    _avg?: CategoryAvgAggregateInputType
+    _sum?: CategorySumAggregateInputType
     _min?: CategoryMinAggregateInputType
     _max?: CategoryMaxAggregateInputType
   }
 
   export type CategoryGroupByOutputType = {
-    id: string
+    id: number
     name: string
     _count: CategoryCountAggregateOutputType | null
+    _avg: CategoryAvgAggregateOutputType | null
+    _sum: CategorySumAggregateOutputType | null
     _min: CategoryMinAggregateOutputType | null
     _max: CategoryMaxAggregateOutputType | null
   }
@@ -2526,7 +2538,7 @@ export namespace Prisma {
       games: Prisma.$GamePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
-      id: string
+      id: number
       name: string
     }, ExtArgs["result"]["category"]>
     composites: {}
@@ -2952,7 +2964,7 @@ export namespace Prisma {
    * Fields of the Category model
    */
   interface CategoryFieldRefs {
-    readonly id: FieldRef<"Category", 'String'>
+    readonly id: FieldRef<"Category", 'Int'>
     readonly name: FieldRef<"Category", 'String'>
   }
     
@@ -3390,17 +3402,27 @@ export namespace Prisma {
 
   export type AggregateMechanic = {
     _count: MechanicCountAggregateOutputType | null
+    _avg: MechanicAvgAggregateOutputType | null
+    _sum: MechanicSumAggregateOutputType | null
     _min: MechanicMinAggregateOutputType | null
     _max: MechanicMaxAggregateOutputType | null
   }
 
+  export type MechanicAvgAggregateOutputType = {
+    id: number | null
+  }
+
+  export type MechanicSumAggregateOutputType = {
+    id: number | null
+  }
+
   export type MechanicMinAggregateOutputType = {
-    id: string | null
+    id: number | null
     name: string | null
   }
 
   export type MechanicMaxAggregateOutputType = {
-    id: string | null
+    id: number | null
     name: string | null
   }
 
@@ -3410,6 +3432,14 @@ export namespace Prisma {
     _all: number
   }
 
+
+  export type MechanicAvgAggregateInputType = {
+    id?: true
+  }
+
+  export type MechanicSumAggregateInputType = {
+    id?: true
+  }
 
   export type MechanicMinAggregateInputType = {
     id?: true
@@ -3465,6 +3495,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: MechanicAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: MechanicSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: MechanicMinAggregateInputType
@@ -3495,14 +3537,18 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: MechanicCountAggregateInputType | true
+    _avg?: MechanicAvgAggregateInputType
+    _sum?: MechanicSumAggregateInputType
     _min?: MechanicMinAggregateInputType
     _max?: MechanicMaxAggregateInputType
   }
 
   export type MechanicGroupByOutputType = {
-    id: string
+    id: number
     name: string
     _count: MechanicCountAggregateOutputType | null
+    _avg: MechanicAvgAggregateOutputType | null
+    _sum: MechanicSumAggregateOutputType | null
     _min: MechanicMinAggregateOutputType | null
     _max: MechanicMaxAggregateOutputType | null
   }
@@ -3557,7 +3603,7 @@ export namespace Prisma {
       games: Prisma.$GamePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
-      id: string
+      id: number
       name: string
     }, ExtArgs["result"]["mechanic"]>
     composites: {}
@@ -3983,7 +4029,7 @@ export namespace Prisma {
    * Fields of the Mechanic model
    */
   interface MechanicFieldRefs {
-    readonly id: FieldRef<"Mechanic", 'String'>
+    readonly id: FieldRef<"Mechanic", 'Int'>
     readonly name: FieldRef<"Mechanic", 'String'>
   }
     
@@ -4437,9 +4483,7 @@ export namespace Prisma {
     minPlayers: 'minPlayers',
     maxPlayers: 'maxPlayers',
     playingTime: 'playingTime',
-    imageUrl: 'imageUrl',
-    createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
+    imageUrl: 'imageUrl'
   };
 
   export type GameScalarFieldEnum = (typeof GameScalarFieldEnum)[keyof typeof GameScalarFieldEnum]
@@ -4491,20 +4535,6 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'String'
-   */
-  export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String'>
-    
-
-
-  /**
-   * Reference to a field of type 'String[]'
-   */
-  export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String[]'>
-    
-
-
-  /**
    * Reference to a field of type 'Int'
    */
   export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
@@ -4519,16 +4549,16 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'DateTime'
+   * Reference to a field of type 'String'
    */
-  export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
+  export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String'>
     
 
 
   /**
-   * Reference to a field of type 'DateTime[]'
+   * Reference to a field of type 'String[]'
    */
-  export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+  export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String[]'>
     
 
 
@@ -4553,7 +4583,7 @@ export namespace Prisma {
     AND?: GameWhereInput | GameWhereInput[]
     OR?: GameWhereInput[]
     NOT?: GameWhereInput | GameWhereInput[]
-    id?: StringFilter<"Game"> | string
+    id?: IntFilter<"Game"> | number
     title?: StringFilter<"Game"> | string
     description?: StringNullableFilter<"Game"> | string | null
     releaseYear?: IntNullableFilter<"Game"> | number | null
@@ -4561,8 +4591,6 @@ export namespace Prisma {
     maxPlayers?: IntFilter<"Game"> | number
     playingTime?: IntFilter<"Game"> | number
     imageUrl?: StringNullableFilter<"Game"> | string | null
-    createdAt?: DateTimeFilter<"Game"> | Date | string
-    updatedAt?: DateTimeFilter<"Game"> | Date | string
     categories?: CategoryListRelationFilter
     mechanics?: MechanicListRelationFilter
   }
@@ -4576,29 +4604,25 @@ export namespace Prisma {
     maxPlayers?: SortOrder
     playingTime?: SortOrder
     imageUrl?: SortOrderInput | SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
     categories?: CategoryOrderByRelationAggregateInput
     mechanics?: MechanicOrderByRelationAggregateInput
   }
 
   export type GameWhereUniqueInput = Prisma.AtLeast<{
-    id?: string
+    id?: number
+    title?: string
     AND?: GameWhereInput | GameWhereInput[]
     OR?: GameWhereInput[]
     NOT?: GameWhereInput | GameWhereInput[]
-    title?: StringFilter<"Game"> | string
     description?: StringNullableFilter<"Game"> | string | null
     releaseYear?: IntNullableFilter<"Game"> | number | null
     minPlayers?: IntFilter<"Game"> | number
     maxPlayers?: IntFilter<"Game"> | number
     playingTime?: IntFilter<"Game"> | number
     imageUrl?: StringNullableFilter<"Game"> | string | null
-    createdAt?: DateTimeFilter<"Game"> | Date | string
-    updatedAt?: DateTimeFilter<"Game"> | Date | string
     categories?: CategoryListRelationFilter
     mechanics?: MechanicListRelationFilter
-  }, "id">
+  }, "id" | "title">
 
   export type GameOrderByWithAggregationInput = {
     id?: SortOrder
@@ -4609,8 +4633,6 @@ export namespace Prisma {
     maxPlayers?: SortOrder
     playingTime?: SortOrder
     imageUrl?: SortOrderInput | SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
     _count?: GameCountOrderByAggregateInput
     _avg?: GameAvgOrderByAggregateInput
     _max?: GameMaxOrderByAggregateInput
@@ -4622,7 +4644,7 @@ export namespace Prisma {
     AND?: GameScalarWhereWithAggregatesInput | GameScalarWhereWithAggregatesInput[]
     OR?: GameScalarWhereWithAggregatesInput[]
     NOT?: GameScalarWhereWithAggregatesInput | GameScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"Game"> | string
+    id?: IntWithAggregatesFilter<"Game"> | number
     title?: StringWithAggregatesFilter<"Game"> | string
     description?: StringNullableWithAggregatesFilter<"Game"> | string | null
     releaseYear?: IntNullableWithAggregatesFilter<"Game"> | number | null
@@ -4630,15 +4652,13 @@ export namespace Prisma {
     maxPlayers?: IntWithAggregatesFilter<"Game"> | number
     playingTime?: IntWithAggregatesFilter<"Game"> | number
     imageUrl?: StringNullableWithAggregatesFilter<"Game"> | string | null
-    createdAt?: DateTimeWithAggregatesFilter<"Game"> | Date | string
-    updatedAt?: DateTimeWithAggregatesFilter<"Game"> | Date | string
   }
 
   export type CategoryWhereInput = {
     AND?: CategoryWhereInput | CategoryWhereInput[]
     OR?: CategoryWhereInput[]
     NOT?: CategoryWhereInput | CategoryWhereInput[]
-    id?: StringFilter<"Category"> | string
+    id?: IntFilter<"Category"> | number
     name?: StringFilter<"Category"> | string
     games?: GameListRelationFilter
   }
@@ -4650,7 +4670,7 @@ export namespace Prisma {
   }
 
   export type CategoryWhereUniqueInput = Prisma.AtLeast<{
-    id?: string
+    id?: number
     name?: string
     AND?: CategoryWhereInput | CategoryWhereInput[]
     OR?: CategoryWhereInput[]
@@ -4662,15 +4682,17 @@ export namespace Prisma {
     id?: SortOrder
     name?: SortOrder
     _count?: CategoryCountOrderByAggregateInput
+    _avg?: CategoryAvgOrderByAggregateInput
     _max?: CategoryMaxOrderByAggregateInput
     _min?: CategoryMinOrderByAggregateInput
+    _sum?: CategorySumOrderByAggregateInput
   }
 
   export type CategoryScalarWhereWithAggregatesInput = {
     AND?: CategoryScalarWhereWithAggregatesInput | CategoryScalarWhereWithAggregatesInput[]
     OR?: CategoryScalarWhereWithAggregatesInput[]
     NOT?: CategoryScalarWhereWithAggregatesInput | CategoryScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"Category"> | string
+    id?: IntWithAggregatesFilter<"Category"> | number
     name?: StringWithAggregatesFilter<"Category"> | string
   }
 
@@ -4678,7 +4700,7 @@ export namespace Prisma {
     AND?: MechanicWhereInput | MechanicWhereInput[]
     OR?: MechanicWhereInput[]
     NOT?: MechanicWhereInput | MechanicWhereInput[]
-    id?: StringFilter<"Mechanic"> | string
+    id?: IntFilter<"Mechanic"> | number
     name?: StringFilter<"Mechanic"> | string
     games?: GameListRelationFilter
   }
@@ -4690,7 +4712,7 @@ export namespace Prisma {
   }
 
   export type MechanicWhereUniqueInput = Prisma.AtLeast<{
-    id?: string
+    id?: number
     name?: string
     AND?: MechanicWhereInput | MechanicWhereInput[]
     OR?: MechanicWhereInput[]
@@ -4702,20 +4724,21 @@ export namespace Prisma {
     id?: SortOrder
     name?: SortOrder
     _count?: MechanicCountOrderByAggregateInput
+    _avg?: MechanicAvgOrderByAggregateInput
     _max?: MechanicMaxOrderByAggregateInput
     _min?: MechanicMinOrderByAggregateInput
+    _sum?: MechanicSumOrderByAggregateInput
   }
 
   export type MechanicScalarWhereWithAggregatesInput = {
     AND?: MechanicScalarWhereWithAggregatesInput | MechanicScalarWhereWithAggregatesInput[]
     OR?: MechanicScalarWhereWithAggregatesInput[]
     NOT?: MechanicScalarWhereWithAggregatesInput | MechanicScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"Mechanic"> | string
+    id?: IntWithAggregatesFilter<"Mechanic"> | number
     name?: StringWithAggregatesFilter<"Mechanic"> | string
   }
 
   export type GameCreateInput = {
-    id?: string
     title: string
     description?: string | null
     releaseYear?: number | null
@@ -4723,14 +4746,12 @@ export namespace Prisma {
     maxPlayers: number
     playingTime: number
     imageUrl?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
     categories?: CategoryCreateNestedManyWithoutGamesInput
     mechanics?: MechanicCreateNestedManyWithoutGamesInput
   }
 
   export type GameUncheckedCreateInput = {
-    id?: string
+    id?: number
     title: string
     description?: string | null
     releaseYear?: number | null
@@ -4738,14 +4759,11 @@ export namespace Prisma {
     maxPlayers: number
     playingTime: number
     imageUrl?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
     categories?: CategoryUncheckedCreateNestedManyWithoutGamesInput
     mechanics?: MechanicUncheckedCreateNestedManyWithoutGamesInput
   }
 
   export type GameUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     releaseYear?: NullableIntFieldUpdateOperationsInput | number | null
@@ -4753,14 +4771,12 @@ export namespace Prisma {
     maxPlayers?: IntFieldUpdateOperationsInput | number
     playingTime?: IntFieldUpdateOperationsInput | number
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     categories?: CategoryUpdateManyWithoutGamesNestedInput
     mechanics?: MechanicUpdateManyWithoutGamesNestedInput
   }
 
   export type GameUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     releaseYear?: NullableIntFieldUpdateOperationsInput | number | null
@@ -4768,14 +4784,12 @@ export namespace Prisma {
     maxPlayers?: IntFieldUpdateOperationsInput | number
     playingTime?: IntFieldUpdateOperationsInput | number
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     categories?: CategoryUncheckedUpdateManyWithoutGamesNestedInput
     mechanics?: MechanicUncheckedUpdateManyWithoutGamesNestedInput
   }
 
   export type GameCreateManyInput = {
-    id?: string
+    id?: number
     title: string
     description?: string | null
     releaseYear?: number | null
@@ -4783,12 +4797,9 @@ export namespace Prisma {
     maxPlayers: number
     playingTime: number
     imageUrl?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
   }
 
   export type GameUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     releaseYear?: NullableIntFieldUpdateOperationsInput | number | null
@@ -4796,12 +4807,10 @@ export namespace Prisma {
     maxPlayers?: IntFieldUpdateOperationsInput | number
     playingTime?: IntFieldUpdateOperationsInput | number
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type GameUncheckedUpdateManyInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     releaseYear?: NullableIntFieldUpdateOperationsInput | number | null
@@ -4809,86 +4818,89 @@ export namespace Prisma {
     maxPlayers?: IntFieldUpdateOperationsInput | number
     playingTime?: IntFieldUpdateOperationsInput | number
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type CategoryCreateInput = {
-    id?: string
     name: string
     games?: GameCreateNestedManyWithoutCategoriesInput
   }
 
   export type CategoryUncheckedCreateInput = {
-    id?: string
+    id?: number
     name: string
     games?: GameUncheckedCreateNestedManyWithoutCategoriesInput
   }
 
   export type CategoryUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     games?: GameUpdateManyWithoutCategoriesNestedInput
   }
 
   export type CategoryUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     games?: GameUncheckedUpdateManyWithoutCategoriesNestedInput
   }
 
   export type CategoryCreateManyInput = {
-    id?: string
+    id?: number
     name: string
   }
 
   export type CategoryUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
   }
 
   export type CategoryUncheckedUpdateManyInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
   }
 
   export type MechanicCreateInput = {
-    id?: string
     name: string
     games?: GameCreateNestedManyWithoutMechanicsInput
   }
 
   export type MechanicUncheckedCreateInput = {
-    id?: string
+    id?: number
     name: string
     games?: GameUncheckedCreateNestedManyWithoutMechanicsInput
   }
 
   export type MechanicUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     games?: GameUpdateManyWithoutMechanicsNestedInput
   }
 
   export type MechanicUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     games?: GameUncheckedUpdateManyWithoutMechanicsNestedInput
   }
 
   export type MechanicCreateManyInput = {
-    id?: string
+    id?: number
     name: string
   }
 
   export type MechanicUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
   }
 
   export type MechanicUncheckedUpdateManyInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type IntFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
   }
 
   export type StringFilter<$PrismaModel = never> = {
@@ -4932,28 +4944,6 @@ export namespace Prisma {
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
-  export type IntFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntFilter<$PrismaModel> | number
-  }
-
-  export type DateTimeFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeFilter<$PrismaModel> | Date | string
-  }
-
   export type CategoryListRelationFilter = {
     every?: CategoryWhereInput
     some?: CategoryWhereInput
@@ -4988,11 +4978,10 @@ export namespace Prisma {
     maxPlayers?: SortOrder
     playingTime?: SortOrder
     imageUrl?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
   }
 
   export type GameAvgOrderByAggregateInput = {
+    id?: SortOrder
     releaseYear?: SortOrder
     minPlayers?: SortOrder
     maxPlayers?: SortOrder
@@ -5008,8 +4997,6 @@ export namespace Prisma {
     maxPlayers?: SortOrder
     playingTime?: SortOrder
     imageUrl?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
   }
 
   export type GameMinOrderByAggregateInput = {
@@ -5021,15 +5008,30 @@ export namespace Prisma {
     maxPlayers?: SortOrder
     playingTime?: SortOrder
     imageUrl?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
   }
 
   export type GameSumOrderByAggregateInput = {
+    id?: SortOrder
     releaseYear?: SortOrder
     minPlayers?: SortOrder
     maxPlayers?: SortOrder
     playingTime?: SortOrder
+  }
+
+  export type IntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
   }
 
   export type StringWithAggregatesFilter<$PrismaModel = never> = {
@@ -5084,36 +5086,6 @@ export namespace Prisma {
     _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
-  export type IntWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedIntFilter<$PrismaModel>
-    _min?: NestedIntFilter<$PrismaModel>
-    _max?: NestedIntFilter<$PrismaModel>
-  }
-
-  export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedDateTimeFilter<$PrismaModel>
-    _max?: NestedDateTimeFilter<$PrismaModel>
-  }
-
   export type GameListRelationFilter = {
     every?: GameWhereInput
     some?: GameWhereInput
@@ -5129,6 +5101,10 @@ export namespace Prisma {
     name?: SortOrder
   }
 
+  export type CategoryAvgOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
   export type CategoryMaxOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
@@ -5139,9 +5115,17 @@ export namespace Prisma {
     name?: SortOrder
   }
 
+  export type CategorySumOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
   export type MechanicCountOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
+  }
+
+  export type MechanicAvgOrderByAggregateInput = {
+    id?: SortOrder
   }
 
   export type MechanicMaxOrderByAggregateInput = {
@@ -5152,6 +5136,10 @@ export namespace Prisma {
   export type MechanicMinOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
+  }
+
+  export type MechanicSumOrderByAggregateInput = {
+    id?: SortOrder
   }
 
   export type CategoryCreateNestedManyWithoutGamesInput = {
@@ -5200,10 +5188,6 @@ export namespace Prisma {
     decrement?: number
     multiply?: number
     divide?: number
-  }
-
-  export type DateTimeFieldUpdateOperationsInput = {
-    set?: Date | string
   }
 
   export type CategoryUpdateManyWithoutGamesNestedInput = {
@@ -5334,6 +5318,17 @@ export namespace Prisma {
     deleteMany?: GameScalarWhereInput | GameScalarWhereInput[]
   }
 
+  export type NestedIntFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -5373,7 +5368,7 @@ export namespace Prisma {
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
-  export type NestedIntFilter<$PrismaModel = never> = {
+  export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
     notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -5381,18 +5376,23 @@ export namespace Prisma {
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
     gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntFilter<$PrismaModel> | number
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
   }
 
-  export type NestedDateTimeFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeFilter<$PrismaModel> | Date | string
+  export type NestedFloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
   }
 
   export type NestedStringWithAggregatesFilter<$PrismaModel = never> = {
@@ -5456,54 +5456,12 @@ export namespace Prisma {
     not?: NestedFloatNullableFilter<$PrismaModel> | number | null
   }
 
-  export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedIntFilter<$PrismaModel>
-    _min?: NestedIntFilter<$PrismaModel>
-    _max?: NestedIntFilter<$PrismaModel>
-  }
-
-  export type NestedFloatFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatFilter<$PrismaModel> | number
-  }
-
-  export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedDateTimeFilter<$PrismaModel>
-    _max?: NestedDateTimeFilter<$PrismaModel>
-  }
-
   export type CategoryCreateWithoutGamesInput = {
-    id?: string
     name: string
   }
 
   export type CategoryUncheckedCreateWithoutGamesInput = {
-    id?: string
+    id?: number
     name: string
   }
 
@@ -5513,12 +5471,11 @@ export namespace Prisma {
   }
 
   export type MechanicCreateWithoutGamesInput = {
-    id?: string
     name: string
   }
 
   export type MechanicUncheckedCreateWithoutGamesInput = {
-    id?: string
+    id?: number
     name: string
   }
 
@@ -5547,7 +5504,7 @@ export namespace Prisma {
     AND?: CategoryScalarWhereInput | CategoryScalarWhereInput[]
     OR?: CategoryScalarWhereInput[]
     NOT?: CategoryScalarWhereInput | CategoryScalarWhereInput[]
-    id?: StringFilter<"Category"> | string
+    id?: IntFilter<"Category"> | number
     name?: StringFilter<"Category"> | string
   }
 
@@ -5571,12 +5528,11 @@ export namespace Prisma {
     AND?: MechanicScalarWhereInput | MechanicScalarWhereInput[]
     OR?: MechanicScalarWhereInput[]
     NOT?: MechanicScalarWhereInput | MechanicScalarWhereInput[]
-    id?: StringFilter<"Mechanic"> | string
+    id?: IntFilter<"Mechanic"> | number
     name?: StringFilter<"Mechanic"> | string
   }
 
   export type GameCreateWithoutCategoriesInput = {
-    id?: string
     title: string
     description?: string | null
     releaseYear?: number | null
@@ -5584,13 +5540,11 @@ export namespace Prisma {
     maxPlayers: number
     playingTime: number
     imageUrl?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
     mechanics?: MechanicCreateNestedManyWithoutGamesInput
   }
 
   export type GameUncheckedCreateWithoutCategoriesInput = {
-    id?: string
+    id?: number
     title: string
     description?: string | null
     releaseYear?: number | null
@@ -5598,8 +5552,6 @@ export namespace Prisma {
     maxPlayers: number
     playingTime: number
     imageUrl?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
     mechanics?: MechanicUncheckedCreateNestedManyWithoutGamesInput
   }
 
@@ -5628,7 +5580,7 @@ export namespace Prisma {
     AND?: GameScalarWhereInput | GameScalarWhereInput[]
     OR?: GameScalarWhereInput[]
     NOT?: GameScalarWhereInput | GameScalarWhereInput[]
-    id?: StringFilter<"Game"> | string
+    id?: IntFilter<"Game"> | number
     title?: StringFilter<"Game"> | string
     description?: StringNullableFilter<"Game"> | string | null
     releaseYear?: IntNullableFilter<"Game"> | number | null
@@ -5636,12 +5588,9 @@ export namespace Prisma {
     maxPlayers?: IntFilter<"Game"> | number
     playingTime?: IntFilter<"Game"> | number
     imageUrl?: StringNullableFilter<"Game"> | string | null
-    createdAt?: DateTimeFilter<"Game"> | Date | string
-    updatedAt?: DateTimeFilter<"Game"> | Date | string
   }
 
   export type GameCreateWithoutMechanicsInput = {
-    id?: string
     title: string
     description?: string | null
     releaseYear?: number | null
@@ -5649,13 +5598,11 @@ export namespace Prisma {
     maxPlayers: number
     playingTime: number
     imageUrl?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
     categories?: CategoryCreateNestedManyWithoutGamesInput
   }
 
   export type GameUncheckedCreateWithoutMechanicsInput = {
-    id?: string
+    id?: number
     title: string
     description?: string | null
     releaseYear?: number | null
@@ -5663,8 +5610,6 @@ export namespace Prisma {
     maxPlayers: number
     playingTime: number
     imageUrl?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
     categories?: CategoryUncheckedCreateNestedManyWithoutGamesInput
   }
 
@@ -5690,37 +5635,34 @@ export namespace Prisma {
   }
 
   export type CategoryUpdateWithoutGamesInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
   }
 
   export type CategoryUncheckedUpdateWithoutGamesInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
   }
 
   export type CategoryUncheckedUpdateManyWithoutGamesInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
   }
 
   export type MechanicUpdateWithoutGamesInput = {
-    id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
   }
 
   export type MechanicUncheckedUpdateWithoutGamesInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
   }
 
   export type MechanicUncheckedUpdateManyWithoutGamesInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
   }
 
   export type GameUpdateWithoutCategoriesInput = {
-    id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     releaseYear?: NullableIntFieldUpdateOperationsInput | number | null
@@ -5728,13 +5670,11 @@ export namespace Prisma {
     maxPlayers?: IntFieldUpdateOperationsInput | number
     playingTime?: IntFieldUpdateOperationsInput | number
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mechanics?: MechanicUpdateManyWithoutGamesNestedInput
   }
 
   export type GameUncheckedUpdateWithoutCategoriesInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     releaseYear?: NullableIntFieldUpdateOperationsInput | number | null
@@ -5742,13 +5682,11 @@ export namespace Prisma {
     maxPlayers?: IntFieldUpdateOperationsInput | number
     playingTime?: IntFieldUpdateOperationsInput | number
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     mechanics?: MechanicUncheckedUpdateManyWithoutGamesNestedInput
   }
 
   export type GameUncheckedUpdateManyWithoutCategoriesInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     releaseYear?: NullableIntFieldUpdateOperationsInput | number | null
@@ -5756,12 +5694,9 @@ export namespace Prisma {
     maxPlayers?: IntFieldUpdateOperationsInput | number
     playingTime?: IntFieldUpdateOperationsInput | number
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type GameUpdateWithoutMechanicsInput = {
-    id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     releaseYear?: NullableIntFieldUpdateOperationsInput | number | null
@@ -5769,13 +5704,11 @@ export namespace Prisma {
     maxPlayers?: IntFieldUpdateOperationsInput | number
     playingTime?: IntFieldUpdateOperationsInput | number
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     categories?: CategoryUpdateManyWithoutGamesNestedInput
   }
 
   export type GameUncheckedUpdateWithoutMechanicsInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     releaseYear?: NullableIntFieldUpdateOperationsInput | number | null
@@ -5783,13 +5716,11 @@ export namespace Prisma {
     maxPlayers?: IntFieldUpdateOperationsInput | number
     playingTime?: IntFieldUpdateOperationsInput | number
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     categories?: CategoryUncheckedUpdateManyWithoutGamesNestedInput
   }
 
   export type GameUncheckedUpdateManyWithoutMechanicsInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    id?: IntFieldUpdateOperationsInput | number
     title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     releaseYear?: NullableIntFieldUpdateOperationsInput | number | null
@@ -5797,8 +5728,6 @@ export namespace Prisma {
     maxPlayers?: IntFieldUpdateOperationsInput | number
     playingTime?: IntFieldUpdateOperationsInput | number
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 

@@ -1,26 +1,72 @@
 import { Injectable } from '@nestjs/common';
-import { CreateGameDto } from './dto/create-game.dto';
-import { UpdateGameDto } from './dto/update-game.dto';
+import { PrismaService } from '../../prisma.service';
+import { Game, Prisma } from '../../generated/prisma';
 
 @Injectable()
 export class GamesService {
-  create(createGameDto: CreateGameDto) {
-    return 'This action adds a new game';
+  constructor(private prisma: PrismaService) {}
+
+  async game(
+    gameWhereUniqueInput: Prisma.GameWhereUniqueInput,
+  ): Promise<Game | null> {
+    return this.prisma.game.findUnique({
+      where: gameWhereUniqueInput,
+      include: {
+        categories: true,
+        mechanics: true,
+      },
+    });
   }
 
-  findAll() {
-    return `This action returns all games`;
+  async games(params: {
+    skip?: number;
+    take?: number;
+    cursor?: Prisma.GameWhereUniqueInput;
+    where?: Prisma.GameWhereInput;
+    orderBy?: Prisma.GameOrderByWithRelationInput;
+  }): Promise<Game[]> {
+    const { skip, take, cursor, where, orderBy } = params;
+    return this.prisma.game.findMany({
+      skip,
+      take,
+      cursor,
+      where,
+      orderBy,
+      include: {
+        categories: true,
+        mechanics: true,
+      },
+    });
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} game`;
+  async createGame(data: Prisma.GameCreateInput): Promise<Game> {
+    return this.prisma.game.create({
+      data,
+      include: {
+        categories: true,
+        mechanics: true,
+      },
+    });
   }
 
-  update(id: number, updateGameDto: UpdateGameDto) {
-    return `This action updates a #${id} game`;
+  async updateGame(params: {
+    where: Prisma.GameWhereUniqueInput;
+    data: Prisma.GameUpdateInput;
+  }): Promise<Game> {
+    const { where, data } = params;
+    return this.prisma.game.update({
+      data,
+      where,
+      include: {
+        categories: true,
+        mechanics: true,
+      },
+    });
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} game`;
+  async deleteGame(where: Prisma.GameWhereUniqueInput): Promise<Game> {
+    return this.prisma.game.delete({
+      where,
+    });
   }
 }

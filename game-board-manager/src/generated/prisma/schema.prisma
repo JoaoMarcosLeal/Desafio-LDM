@@ -10,30 +10,28 @@ datasource db {
 }
 
 model Game {
-  id          String   @id @default(uuid())
-  title       String
+  id          Int     @id @default(autoincrement())
+  title       String  @unique
   description String?
   releaseYear Int?
   minPlayers  Int
   maxPlayers  Int
   playingTime Int // minutos
   imageUrl    String?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
 
-  // Relações Many-to-Many (N:N)
+  // Define as relações
   categories Category[]
   mechanics  Mechanic[]
 }
 
 model Category {
-  id    String @id @default(uuid())
+  id    Int    @id @default(autoincrement())
   name  String @unique
   games Game[]
 }
 
 model Mechanic {
-  id    String @id @default(uuid())
+  id    Int    @id @default(autoincrement())
   name  String @unique
   games Game[]
 }
