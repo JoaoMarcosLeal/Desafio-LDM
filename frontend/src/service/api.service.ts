@@ -1,5 +1,14 @@
 import axios from "axios";
-import type { BoardGame, Category, Mechanic } from "../Types/BoardGame";
+import {
+  BoardGameSchema,
+  BoardGameListSchema,
+  CategoryListSchema,
+  MechanicListSchema,
+  type BoardGame,
+  type Category,
+  type Mechanic,
+  type UpdateBoardGame,
+} from "../Types/BoardGame";
 
 const api = axios.create({
   baseURL: "http://localhost:3000",
@@ -7,17 +16,20 @@ const api = axios.create({
 
 export const getAllGames = async (): Promise<BoardGame[]> => {
   const response = await api.get("/games");
-  return response.data;
+  return BoardGameListSchema.parse(response.data);
 };
 
 export const getGameById = async (id: number): Promise<BoardGame> => {
   const response = await api.get(`/games/${id}`);
-  return response.data;
+  return BoardGameSchema.parse(response.data);
 };
 
-export const updateGame = async (id: number, data: any): Promise<BoardGame> => {
+export const updateGame = async (
+  id: number,
+  data: UpdateBoardGame,
+): Promise<BoardGame> => {
   const response = await api.put(`/games/${id}`, data);
-  return response.data;
+  return BoardGameSchema.parse(response.data);
 };
 
 export const deleteGame = async (id: number): Promise<void> => {
@@ -26,12 +38,12 @@ export const deleteGame = async (id: number): Promise<void> => {
 
 export const getAllCategories = async (): Promise<Category[]> => {
   const response = await api.get("/categories");
-  return response.data;
+  return CategoryListSchema.parse(response.data);
 };
 
 export const getAllMechanics = async (): Promise<Mechanic[]> => {
   const response = await api.get("/mechanics");
-  return response.data;
+  return MechanicListSchema.parse(response.data);
 };
 
 export default api;

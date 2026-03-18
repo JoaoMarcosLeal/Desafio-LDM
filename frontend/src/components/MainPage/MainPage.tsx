@@ -7,7 +7,10 @@ import Filters from "../Filters/Filters";
 import { useState } from "react";
 
 export default function MainPage() {
-  const [filters, setFilters] = useState<{ categories: number[]; mechanics: number[] }>({
+  const [filters, setFilters] = useState<{
+    categories: number[];
+    mechanics: number[];
+  }>({
     categories: [],
     mechanics: [],
   });

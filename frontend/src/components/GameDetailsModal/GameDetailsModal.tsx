@@ -1,12 +1,18 @@
 import { useState, useEffect } from "react";
 import { Modal, Button, Form, Row, Col, Badge } from "react-bootstrap";
-import type { BoardGame, Category, Mechanic } from "../../Types/BoardGame";
+import { 
+  type BoardGame, 
+  type Category, 
+  type Mechanic, 
+  UpdateBoardGameSchema 
+} from "../../Types/BoardGame";
 import {
   updateGame,
   deleteGame,
   getAllCategories,
   getAllMechanics,
 } from "../../service/api.service";
+import { z } from "zod";
 
 interface GameDetailsModalProps {
   game: BoardGame;
@@ -69,22 +75,32 @@ export default function GameDetailsModal({
   const handleUpdate = async () => {
     try {
       const updateData = {
-        ...editedGame,
+        title: editedGame.title,
+        description: editedGame.description,
+        releaseYear: editedGame.releaseYear,
+        minPlayers: editedGame.minPlayers,
+        maxPlayers: editedGame.maxPlayers,
+        playingTime: editedGame.playingTime,
+        imageUrl: editedGame.imageUrl,
         categoryIds: selectedCategoryIds,
         mechanicIds: selectedMechanicIds,
       };
-      // Removendo campos que não devem ser enviados diretamente ou que o backend trata via IDs
-      delete (updateData as any).categories;
-      delete (updateData as any).mechanics;
-      delete (updateData as any).id;
 
-      await updateGame(game.id, updateData);
+      // Validate data with Zod
+      const validatedData = UpdateBoardGameSchema.parse(updateData);
+
+      await updateGame(game.id, validatedData);
       onRefresh();
       setIsEditing(false);
       onHide();
     } catch (error) {
-      console.error("Erro ao atualizar jogo:", error);
-      alert("Falha ao atualizar o jogo.");
+      if (error instanceof z.ZodError) {
+        const errorMessages = error.issues.map(err => `${err.path.join(".")}: ${err.message}`).join("\n");
+        alert("Erro de validação:\n" + errorMessages);
+      } else {
+        console.error("Erro ao atualizar jogo:", error);
+        alert("Falha ao atualizar o jogo.");
+      }
     }
   };
 

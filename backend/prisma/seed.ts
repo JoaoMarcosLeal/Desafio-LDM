@@ -22,7 +22,6 @@ async function seed() {
     create: { name: 'Cooperativo' },
   });
 
-  // Mecânicas
   const mecAlocacao = await prisma.mechanic.upsert({
     where: { name: 'Alocação de Trabalhadores' },
     update: {},

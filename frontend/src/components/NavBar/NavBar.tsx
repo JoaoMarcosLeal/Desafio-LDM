@@ -10,7 +10,7 @@ interface NavBarProps {
 }
 
 function NavBar({ onSearch }: NavBarProps) {
-  const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSearch = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
     const searchTerm = formData.get("search") as string;
@@ -25,7 +25,7 @@ function NavBar({ onSearch }: NavBarProps) {
     <Navbar expand="lg" bg="dark" variant="dark" className="mb-4 sticky-top">
       <Container>
         <Navbar.Brand href="/" className="fw-bold text-primary">
-          BoardGameManager
+          <span className="text-white">BoardGameManager</span>
         </Navbar.Brand>
         <Navbar.Toggle aria-controls="navbarScroll" />
         <Navbar.Collapse id="navbarScroll">

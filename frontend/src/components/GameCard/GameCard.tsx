@@ -16,18 +16,27 @@ function GameCard({ game, onRefresh }: GameCardProps) {
   return (
     <>
       <Card className="h-100 shadow-sm">
-        <Card.Img 
-          variant="top" 
-          src={game.imageUrl} 
-          alt={game.title} 
-          style={{ height: "200px", objectFit: "cover" }} 
+        <Card.Img
+          variant="top"
+          src={game.imageUrl}
+          alt={game.title}
+          style={{ height: "200px", objectFit: "cover" }}
         />
         <Card.Body className="d-flex flex-column">
           <Card.Title className="h5">{game.title}</Card.Title>
           <Card.Subtitle className="mb-2 text-muted">
             {game.releaseYear} | {game.minPlayers}-{game.maxPlayers} jogadores
           </Card.Subtitle>
-          <Card.Text className="flex-grow-1 text-truncate" style={{ maxHeight: "3.6em", overflow: "hidden", display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical" }}>
+          <Card.Text
+            className="flex-grow-1 text-truncate"
+            style={{
+              maxHeight: "3.6em",
+              overflow: "hidden",
+              display: "-webkit-box",
+              WebkitLineClamp: 3,
+              WebkitBoxOrient: "vertical",
+            }}
+          >
             {game.description}
           </Card.Text>
           <div className="mb-2">
@@ -38,17 +47,21 @@ function GameCard({ game, onRefresh }: GameCardProps) {
             ))}
             {game.categories.length > 2 && <Badge bg="primary">...</Badge>}
           </div>
-          <Button variant="outline-primary" className="mt-auto" onClick={() => setShowModal(true)}>
+          <Button
+            variant="outline-primary"
+            className="mt-auto"
+            onClick={() => setShowModal(true)}
+          >
             Ver mais
           </Button>
         </Card.Body>
       </Card>
 
-      <GameDetailsModal 
-        game={game} 
-        show={showModal} 
-        onHide={() => setShowModal(false)} 
-        onRefresh={onRefresh} 
+      <GameDetailsModal
+        game={game}
+        show={showModal}
+        onHide={() => setShowModal(false)}
+        onRefresh={onRefresh}
       />
     </>
   );

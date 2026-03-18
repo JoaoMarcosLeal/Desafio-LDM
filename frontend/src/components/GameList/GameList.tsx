@@ -42,13 +42,13 @@ export default function GameList({ filters }: { filters: Filters }) {
     const categoryMatch =
       filters.categories.length === 0 ||
       filters.categories.every((catId) =>
-        game.categories.some((cat) => cat.id === catId)
+        game.categories.some((cat) => cat.id === catId),
       );
 
     const mechanicMatch =
       filters.mechanics.length === 0 ||
       filters.mechanics.every((mechId) =>
-        game.mechanics.some((mech) => mech.id === mechId)
+        game.mechanics.some((mech) => mech.id === mechId),
       );
 
     return searchMatch && categoryMatch && mechanicMatch;
@@ -76,7 +76,9 @@ export default function GameList({ filters }: { filters: Filters }) {
           ))
         ) : (
           <Col>
-            <p className="text-muted">Nenhum jogo encontrado para os filtros selecionados.</p>
+            <p className="text-muted">
+              Nenhum jogo encontrado para os filtros selecionados.
+            </p>
           </Col>
         )}
       </Row>
