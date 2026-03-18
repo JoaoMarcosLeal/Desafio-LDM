@@ -52,8 +52,8 @@ export class GamesController {
       maxPlayers: number;
       playingTime: number;
       imageUrl: string;
-      categoryIds?: any[];
-      mechanicIds?: any[];
+      categoryIds?: number[];
+      mechanicIds?: number[];
     },
   ): Promise<GameModel> {
     const { categoryIds, mechanicIds, ...data } = gameData;
@@ -70,16 +70,33 @@ export class GamesController {
 
   @Put(':id')
   async updateGame(
-    @Param('id') id: number,
+    @Param('id', ParseIntPipe) id: number,
     @Body()
     gameData: {
       title?: string;
       description?: string;
+      releaseYear?: number;
+      minPlayers?: number;
+      maxPlayers?: number;
+      playingTime?: number;
+      imageUrl?: string;
+      categoryIds?: number[];
+      mechanicIds?: number[];
     },
   ): Promise<GameModel> {
+    const { categoryIds, mechanicIds, ...data } = gameData;
+    
     return this.gamesService.updateGame({
       where: { id },
-      data: gameData,
+      data: {
+        ...data,
+        categories: categoryIds ? {
+          set: categoryIds.map((id) => ({ id })),
+        } : undefined,
+        mechanics: mechanicIds ? {
+          set: mechanicIds.map((id) => ({ id })),
+        } : undefined,
+      },
     });
   }
 
